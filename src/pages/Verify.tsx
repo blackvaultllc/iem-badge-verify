@@ -1,0 +1,152 @@
+import { useEffect, useState } from 'react';
+import { DISCLAIMER, VERIFY_PHONE } from '../config';
+import { loadBadges } from '../data';
+import type { Badge } from '../types';
+
+type State =
+  | { kind: 'loading' }
+  | { kind: 'error'; message: string }
+  | { kind: 'found'; badge: Badge }
+  | { kind: 'missing' };
+
+export default function Verify({ serial }: { serial: string }) {
+  const [state, setState] = useState<State>({ kind: 'loading' });
+  const wanted = decodeURIComponent(serial).trim().toUpperCase();
+
+  useEffect(() => {
+    let cancelled = false;
+    loadBadges()
+      .then((badges) => {
+        if (cancelled) return;
+        const badge = badges.find((b) => b.serial.toUpperCase() === wanted);
+        setState(badge ? { kind: 'found', badge } : { kind: 'missing' });
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setState({
+          kind: 'error',
+          message: err instanceof Error ? err.message : 'Load failed.',
+        });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [wanted]);
+
+  return (
+    <main className="page">
+      <header className="site-header">
+        <img className="site-emblem" src="/emblem.png" alt="I-E-M emblem" />
+        <h1>Badge Verification</h1>
+        <p className="site-sub">I-E-M / Silent Security Store</p>
+      </header>
+
+      {state.kind === 'loading' && <p>Checking serial {wanted}…</p>}
+
+      {state.kind === 'error' && (
+        <div className="notice notice-error">
+          Verification is unavailable right now: {state.message}
+        </div>
+      )}
+
+      {state.kind === 'missing' && (
+        <div className="verify-result verify-invalid">
+          <div className="verify-status">NOT VERIFIED</div>
+          <p>
+            This badge is <strong>NOT verified</strong> — serial{' '}
+            <strong>{wanted}</strong> not found in the system.
+          </p>
+          <p>
+            Do not rely on this badge. To report it or ask about a badge, call{' '}
+            <a href={`tel:${VERIFY_PHONE.replace(/-/g, '')}`}>
+              {VERIFY_PHONE}
+            </a>
+            .
+          </p>
+        </div>
+      )}
+
+      {state.kind === 'found' && state.badge.status === 'revoked' && (
+        <div className="verify-result verify-invalid">
+          <div className="verify-status">REVOKED — NOT VALID</div>
+          <p>
+            Serial <strong>{state.badge.serial}</strong> was issued to{' '}
+            {state.badge.name} ({state.badge.company}) and has been{' '}
+            <strong>revoked</strong>. This badge is not valid.
+          </p>
+          {state.badge.revocationReason === 'reported misplaced' && (
+            <p>
+              Deactivated: reported misplaced by the holder
+              {state.badge.misplacedReportedAt
+                ? ` on ${new Date(state.badge.misplacedReportedAt).toLocaleString()}`
+                : ''}
+              .
+            </p>
+          )}
+          <p>
+            Questions: call{' '}
+            <a href={`tel:${VERIFY_PHONE.replace(/-/g, '')}`}>
+              {VERIFY_PHONE}
+            </a>
+            .
+          </p>
+        </div>
+      )}
+
+      {state.kind === 'found' && state.badge.status === 'active' && (
+        <div className="verify-result verify-valid">
+          <div className="verify-badge-head">
+            <div className="verify-photo">
+              {state.badge.photoUrl ? (
+                <img
+                  src={state.badge.photoUrl}
+                  alt={`Photo of ${state.badge.name}`}
+                />
+              ) : (
+                <span>PHOTO</span>
+              )}
+            </div>
+            <div>
+              <div className="verify-name">{state.badge.name}</div>
+              <div className="verify-role">
+                AGENT {state.badge.agentNumber} · {state.badge.role}
+              </div>
+              <div className="verify-company">{state.badge.company}</div>
+              <div className="verify-serial">Serial {state.badge.serial}</div>
+              <div className="verify-status verify-status-active">ACTIVE</div>
+            </div>
+          </div>
+
+          {state.badge.projects.filter((p) => p.status === 'active').length >
+            0 && (
+            <div className="verify-projects">
+              <h2>Active projects</h2>
+              <ul>
+                {state.badge.projects
+                  .filter((p) => p.status === 'active')
+                  .map((p) => (
+                    <li key={p.title}>
+                      {p.title}
+                      {p.note && <div className="verify-note">{p.note}</div>}
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
+
+          <p className="verify-phone">
+            Verify by phone:{' '}
+            <a href={`tel:${VERIFY_PHONE.replace(/-/g, '')}`}>
+              {VERIFY_PHONE}
+            </a>
+          </p>
+          <p className="verify-disclaimer">{DISCLAIMER}</p>
+        </div>
+      )}
+
+      <footer className="site-footer">
+        <a href="/">← Verify another badge</a>
+      </footer>
+    </main>
+  );
+}

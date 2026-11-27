@@ -1,0 +1,1 @@
+{"note":"OWNER: set your own console passphrase here before using the console. This is a LIGHT gate for the local pre-deploy build only — it is not real authentication. Replace with proper owner login before any public deployment. This file is read by the Vite dev server only and is never bundled into the site.","passphrase":"CHANGE-ME-iem-owner"}

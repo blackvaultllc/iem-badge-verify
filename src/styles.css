@@ -11,11 +11,25 @@
   box-sizing: border-box;
 }
 
+html {
+  height: auto;
+}
+
 body {
   margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
   background: #17171c;
   color: #ece7d9;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: auto;
+}
+
+#root {
+  min-height: 100%;
 }
 
 a {

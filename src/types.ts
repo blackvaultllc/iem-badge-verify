@@ -15,6 +15,22 @@ export interface ProfileWebsite {
   note?: string;
 }
 
+/** An experience entry shown on a holder's public scan profile. */
+export interface ProfileExperience {
+  role: string;
+  organization?: string;
+  note?: string;
+}
+
+/** A professional-network contact shown on a holder's public scan profile. */
+export interface ProfileContact {
+  /** The contact's name, when the owner has supplied it. */
+  name?: string;
+  role: string;
+  organization?: string;
+  note?: string;
+}
+
 export interface ColorScheme {
   name: string;
   background: string;
@@ -35,6 +51,12 @@ export interface Badge {
   credentials?: string[];
   /** Websites/domains listed on the holder's public scan profile. */
   websites?: ProfileWebsite[];
+  /** Experience entries listed on the holder's public scan profile. */
+  experience?: ProfileExperience[];
+  /** Professional-network contacts on the holder's public scan profile. */
+  contacts?: ProfileContact[];
+  /** Standing note under the contacts list, e.g. numbers to be added. */
+  contactsNote?: string;
   status: 'active' | 'revoked';
   photoUrl?: string | null;
   issuedAt: string;

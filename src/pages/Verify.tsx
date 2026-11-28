@@ -145,6 +145,21 @@ export default function Verify({ serial }: { serial: string }) {
             </div>
           )}
 
+          {state.badge.experience && state.badge.experience.length > 0 && (
+            <div className="verify-projects">
+              <h2>Experience</h2>
+              <ul>
+                {state.badge.experience.map((e) => (
+                  <li key={e.role + (e.organization ?? '')}>
+                    {e.role}
+                    {e.organization && <> — {e.organization}</>}
+                    {e.note && <div className="verify-note">{e.note}</div>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {state.badge.websites && state.badge.websites.length > 0 && (
             <div className="verify-projects">
               <h2>Websites</h2>
@@ -163,6 +178,32 @@ export default function Verify({ serial }: { serial: string }) {
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {state.badge.contacts && state.badge.contacts.length > 0 && (
+            <div className="verify-projects">
+              <h2>Network & Contacts</h2>
+              <ul>
+                {state.badge.contacts.map((c) => (
+                  <li key={c.role + (c.name ?? '')}>
+                    {c.name ? (
+                      <>
+                        {c.name} — {c.role}
+                      </>
+                    ) : (
+                      c.role
+                    )}
+                    {c.organization && (
+                      <div className="verify-note">{c.organization}</div>
+                    )}
+                    {c.note && <div className="verify-note">{c.note}</div>}
+                  </li>
+                ))}
+              </ul>
+              {state.badge.contactsNote && (
+                <p className="verify-note">{state.badge.contactsNote}</p>
+              )}
             </div>
           )}
 

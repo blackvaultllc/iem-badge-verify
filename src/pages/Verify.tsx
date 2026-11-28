@@ -118,6 +118,20 @@ export default function Verify({ serial }: { serial: string }) {
             </div>
           </div>
 
+          {state.badge.badgeImage && (
+            <div className="verify-badge-card">
+              <img
+                className="verify-badge-image"
+                src={state.badge.badgeImage}
+                alt={`The badge card carried by ${state.badge.name}`}
+              />
+              <p className="verify-badge-caption">
+                This agent's badge — compare it with the card in front of
+                you.
+              </p>
+            </div>
+          )}
+
           {isCompanySerial(state.badge.serial) && (
             <div className="verify-projects">
               <h2>Badge codes</h2>

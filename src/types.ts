@@ -59,6 +59,10 @@ export interface Badge {
   contactsNote?: string;
   status: 'active' | 'revoked';
   photoUrl?: string | null;
+  /** Image of the physical badge card the holder carries, shown on the
+   * scan profile so a scanner can compare it with the card in front of
+   * them. Absent when no card image is on file for the badge. */
+  badgeImage?: string;
   issuedAt: string;
   /** Phone number tied to the badge for the misplaced-badge flow. May be ''. */
   phone?: string;

@@ -219,6 +219,26 @@ button:hover {
   font-weight: bold;
 }
 
+.verify-badge-card {
+  margin-top: 18px;
+}
+
+.verify-badge-image {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border: 2px solid #8a8474;
+  border-radius: 8px;
+}
+
+.verify-badge-caption {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #3d3a33;
+}
+
 .verify-role,
 .verify-company,
 .verify-serial {

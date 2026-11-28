@@ -4,6 +4,7 @@
       "contractId": "bellwood-haven",
       "type": "contract"
     },
+    "badgeImage": "/badges/sss-000-001-front.webp",
     "agentNumber": "000",
     "company": "Silent Security Store / I-E-M",
     "contacts": [
@@ -221,6 +222,7 @@
     "affiliation": {
       "type": "iem"
     },
+    "badgeImage": "/badges/sss-001-001-front.webp",
     "agentNumber": "001",
     "company": "DIJA'S Academy",
     "issuedAt": "2026-11-26",
@@ -242,6 +244,7 @@
     "affiliation": {
       "type": "iem"
     },
+    "badgeImage": "/badges/sss-011-001-front.webp",
     "agentNumber": "011",
     "company": "I-E-M",
     "issuedAt": "2026-11-26",
@@ -263,6 +266,7 @@
     "affiliation": {
       "type": "iem"
     },
+    "badgeImage": "/badges/sss-007-001-front.webp",
     "agentNumber": "007",
     "company": "I-E-M",
     "experience": [
@@ -304,6 +308,7 @@
     "affiliation": {
       "type": "iem"
     },
+    "badgeImage": "/badges/sss-015-001-front.webp",
     "agentNumber": "015",
     "company": "I-E-M",
     "issuedAt": "2026-11-26",
@@ -325,6 +330,7 @@
     "affiliation": {
       "type": "iem"
     },
+    "badgeImage": "/badges/sss-con-001-front.webp",
     "agentNumber": "CON",
     "company": "I-E-M",
     "issuedAt": "2026-11-26",
@@ -347,6 +353,7 @@
       "contractId": "bellwood-haven",
       "type": "contract"
     },
+    "badgeImage": "/badges/maddox-001-front.webp",
     "agentNumber": "001",
     "company": "Maddox Management",
     "issuedAt": "2026-11-27",
@@ -369,6 +376,7 @@
       "contractId": "bellwood-haven",
       "type": "contract"
     },
+    "badgeImage": "/badges/maddox-002-front.webp",
     "agentNumber": "002",
     "company": "Maddox Management",
     "issuedAt": "2026-11-27",
@@ -391,6 +399,7 @@
       "contractId": "bellwood-haven",
       "type": "contract"
     },
+    "badgeImage": "/badges/bh-con-001-front.webp",
     "agentNumber": "CON",
     "company": "Bellwood Haven",
     "issuedAt": "2026-11-27",

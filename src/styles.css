@@ -228,6 +228,13 @@ button:hover {
   margin-top: 2px;
 }
 
+.verify-site-status {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+
 .verify-phone {
   margin-top: 18px;
   font-size: 18px;

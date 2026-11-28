@@ -134,6 +134,38 @@ export default function Verify({ serial }: { serial: string }) {
             </div>
           )}
 
+          {state.badge.credentials && state.badge.credentials.length > 0 && (
+            <div className="verify-projects">
+              <h2>Credentials</h2>
+              <ul>
+                {state.badge.credentials.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {state.badge.websites && state.badge.websites.length > 0 && (
+            <div className="verify-projects">
+              <h2>Websites</h2>
+              <ul>
+                {state.badge.websites.map((w) => (
+                  <li key={w.name}>
+                    {w.url ? (
+                      <a href={w.url} target="_blank" rel="noreferrer">
+                        {w.name}
+                      </a>
+                    ) : (
+                      w.name
+                    )}{' '}
+                    — <span className="verify-site-status">{w.status}</span>
+                    {w.note && <div className="verify-note">{w.note}</div>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <p className="verify-phone">
             Verify by phone:{' '}
             <a href={`tel:${VERIFY_PHONE.replace(/-/g, '')}`}>

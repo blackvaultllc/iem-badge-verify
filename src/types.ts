@@ -5,6 +5,16 @@ export interface Project {
   status: 'active' | 'inactive';
 }
 
+/** A website/domain shown on a holder's public scan profile. */
+export interface ProfileWebsite {
+  name: string;
+  /** Web address, when one exists. */
+  url?: string;
+  /** Plain status as recorded, e.g. "Active", "On record", "Not yet live". */
+  status: string;
+  note?: string;
+}
+
 export interface ColorScheme {
   name: string;
   background: string;
@@ -21,6 +31,10 @@ export interface Badge {
   affiliation: { type: 'iem' | 'contract'; contractId?: string };
   scheme: ColorScheme;
   projects: Project[];
+  /** Credentials listed on the holder's public scan profile, when recorded. */
+  credentials?: string[];
+  /** Websites/domains listed on the holder's public scan profile. */
+  websites?: ProfileWebsite[];
   status: 'active' | 'revoked';
   photoUrl?: string | null;
   issuedAt: string;

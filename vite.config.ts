@@ -1,7 +1,8 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import { buildScanRecord, normalizeSerial } from './worker/scanShared';
 
 /**
  * Tiny local data API (DEV SERVER ONLY).
@@ -20,6 +21,16 @@ import { defineConfig, type Plugin } from 'vite';
  * - POST /api/misplaced/confirm { phone, code } — on a correct code, the
  *   badge is deactivated immediately (status "revoked", reason
  *   "reported misplaced", with a timestamp), before any sign-in.
+ *
+ * - GET /s/<serial> — DEV PARITY for the Worker's tracked scan route: the
+ *   scan is appended to scan-log.jsonl in the project root (time, serial,
+ *   IP, geo "unknown" locally — Cloudflare supplies the real geo on the
+ *   deployed Worker via request.cf — and a plain device label), then the
+ *   scanner is redirected (302) to /verify/<serial>.
+ * - GET /owner/scans — DEV PARITY for the owner-only scan log: requires
+ *   the console passphrase in the `x-console-passphrase` header; returns
+ *   the logged scans as JSON. On the deployed Worker this is /owner/scans
+ *   gated by the OWNER_KEY secret instead.
  *
  * Reads need no API: the app fetches /data/badges.json and
  * /data/contracts.json as static files (they live in public/data/), which
@@ -83,6 +94,51 @@ function badgeDataApi(): Plugin {
       server.middlewares.use(async (req, res, next) => {
         const url = req.url ?? '';
         try {
+          const scanMatch = url.match(/^\/s\/(.+)$/);
+          if (req.method === 'GET' && scanMatch) {
+            const serial = normalizeSerial(scanMatch[1]);
+            if (!serial) {
+              res.statusCode = 302;
+              res.setHeader('Location', '/');
+              res.end();
+              return;
+            }
+            const record = buildScanRecord(serial, {
+              ip:
+                (req.headers['x-forwarded-for'] as string | undefined)
+                  ?.split(',')[0]
+                  ?.trim() ?? req.socket.remoteAddress,
+              userAgent: req.headers['user-agent'],
+              cf: null,
+            });
+            appendFileSync(
+              resolve(root, 'scan-log.jsonl'),
+              `${JSON.stringify(record)}\n`,
+            );
+            res.statusCode = 302;
+            res.setHeader('Location', `/verify/${serial}`);
+            res.end();
+            return;
+          }
+
+          if (req.method === 'GET' && url.startsWith('/owner/scans')) {
+            if (req.headers['x-console-passphrase'] !== readPassphrase()) {
+              res.statusCode = 401;
+              res.end('unauthorized');
+              return;
+            }
+            const logPath = resolve(root, 'scan-log.jsonl');
+            const records = existsSync(logPath)
+              ? readFileSync(logPath, 'utf-8')
+                  .split('\n')
+                  .filter(Boolean)
+                  .map((line) => JSON.parse(line) as unknown)
+                  .reverse()
+              : [];
+            json(res, records);
+            return;
+          }
+
           if (req.method === 'POST' && url === '/api/console/login') {
             const body = JSON.parse((await readBody(req)) || '{}') as {
               passphrase?: string;

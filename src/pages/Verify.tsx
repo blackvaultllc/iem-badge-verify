@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react';
-import { DISCLAIMER, VERIFY_PHONE } from '../config';
+import { DISCLAIMER, VERIFY_PHONE, isCompanySerial } from '../config';
 import { loadBadges } from '../data';
 import type { Badge } from '../types';
 import BadgeCodes from '../components/BadgeCodes';
-
-/** Real QR + barcode are on the owner's profile first, by his order. */
-const REAL_CODES_SERIAL = 'SSS-000-001';
 
 type State =
   | { kind: 'loading' }
@@ -121,12 +118,13 @@ export default function Verify({ serial }: { serial: string }) {
             </div>
           </div>
 
-          {state.badge.serial === REAL_CODES_SERIAL && (
+          {isCompanySerial(state.badge.serial) && (
             <div className="verify-projects">
               <h2>Badge codes</h2>
               <BadgeCodes
                 serial={state.badge.serial}
                 verifyUrl={`${window.location.origin}/verify/${state.badge.serial}`}
+                trackedUrl={`${window.location.origin}/s/${state.badge.serial}`}
               />
             </div>
           )}

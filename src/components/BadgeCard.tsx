@@ -1,19 +1,18 @@
-import { VERIFY_PHONE } from '../config';
+import { VERIFY_PHONE, isCompanySerial } from '../config';
 import type { Badge } from '../types';
 import BadgeCodes from './BadgeCodes';
 
-/** Real QR + barcode are built for the owner's badge first, by his order. */
-const REAL_CODES_SERIAL = 'SSS-000-001';
-
 /**
  * Printable digital ID card. Matches the approved Agent 000 design language:
- * emblem header, photo slot, name, agent number, role, and a QR placeholder
- * box labeled with the verify URL for this badge's serial. (Real QR codes
- * are generated from the live URL after deployment — see the build note.)
+ * emblem header, photo slot, name, agent number, role, and the badge's
+ * codes. Company badges carry TWO real QR codes (main verify + tracked
+ * sub code) and the Code 128 barcode, by the owner's order of 2026-11-28;
+ * other companies' badges keep the placeholder box.
  */
 export default function BadgeCard({ badge }: { badge: Badge }) {
   const { scheme } = badge;
   const verifyUrl = `${window.location.origin}/verify/${badge.serial}`;
+  const trackedUrl = `${window.location.origin}/s/${badge.serial}`;
   const isIem = scheme.name.toLowerCase().includes('i-e-m');
 
   return (
@@ -60,9 +59,13 @@ export default function BadgeCard({ badge }: { badge: Badge }) {
       <div className="badge-role">{badge.role}</div>
       <div className="badge-serial">Serial {badge.serial}</div>
 
-      {badge.serial === REAL_CODES_SERIAL ? (
+      {isCompanySerial(badge.serial) ? (
         <div className="badge-qr">
-          <BadgeCodes serial={badge.serial} verifyUrl={verifyUrl} />
+          <BadgeCodes
+            serial={badge.serial}
+            verifyUrl={verifyUrl}
+            trackedUrl={trackedUrl}
+          />
           <div className="badge-qr-caption">{verifyUrl}</div>
         </div>
       ) : (

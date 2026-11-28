@@ -1,0 +1,26 @@
+# I-E-M Badge Verification — Worker configuration.
+#
+# The Worker (worker/index.ts) serves the static site from dist/ through
+# the ASSETS binding and adds the tracked scan route (/s/<serial>) plus
+# the owner-only scan log (/owner/scans).
+#
+# ONE-TIME SETUP (owner's machine, repo root):
+#   1. npm run build
+#   2. npx wrangler kv namespace create SCAN_LOG
+#      -> paste the returned id below, replacing REPLACE_WITH_KV_ID.
+#   3. npx wrangler secret put OWNER_KEY
+#      -> the owner chooses the key; it is never stored in this repo.
+#   4. npx wrangler deploy
+
+name = "iem-badge-verify"
+main = "worker/index.ts"
+compatibility_date = "2026-11-27"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[kv_namespaces]]
+binding = "SCAN_LOG"
+id = "REPLACE_WITH_KV_ID"

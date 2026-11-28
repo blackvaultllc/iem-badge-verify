@@ -373,14 +373,24 @@ button:hover {
   opacity: 0.85;
 }
 
-/* ---------- real scannable codes (owner's badge first) ---------- */
+/* ---------- real scannable codes (company badges: two QRs + barcode) ---------- */
 
 .badge-codes {
   margin: 10px auto 2px;
   padding: 10px 12px;
   background: #fff;
   border-radius: 8px;
-  max-width: 240px;
+  max-width: 340px;
+  text-align: center;
+}
+
+.badge-codes-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.badge-codes-cell {
   text-align: center;
 }
 

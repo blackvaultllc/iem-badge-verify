@@ -13,6 +13,25 @@ Standalone site for the I-E-M / Silent Security Store badge system.
 - **Owner console** — `/console` (owner only) manages contracts, issues
   digital ID badges with sequential serials, prints badge cards, and revokes
   badges.
+- **Tracked sub-code scans** — every I-E-M company badge (SSS-000-001,
+  SSS-001-001, SSS-007-001, SSS-011-001, SSS-015-001, SSS-CON-001) carries
+  a second QR that opens `/s/<serial>`: the scan is logged (time, badge,
+  rough location from the scanning IP, device — data only, no names) and
+  the scanner is redirected to the same verification page. The main QR
+  goes straight to `/verify/<serial>` as before. Other companies' badges
+  do not carry the sub code.
+- **Owner scan log** — `/owner/scans` (owner only, never public). On the
+  deployed Worker it is gated by the `OWNER_KEY` secret and reads the
+  `SCAN_LOG` KV namespace; in the dev server it is gated by the console
+  passphrase and reads `scan-log.jsonl`.
+
+## Deploy (Worker)
+
+The live site is a Cloudflare Worker (`iem-badge-verify`) serving the
+static build from `dist/` plus the scan routes in `worker/index.ts`.
+See `wrangler.toml` for the one-time setup (KV namespace + OWNER_KEY
+secret) and deploy steps. The scan routes only exist once the Worker is
+deployed; the static site alone cannot log scans.
 
 ## Run it locally
 

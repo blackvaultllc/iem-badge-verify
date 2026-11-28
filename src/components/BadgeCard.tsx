@@ -1,5 +1,9 @@
 import { VERIFY_PHONE } from '../config';
 import type { Badge } from '../types';
+import BadgeCodes from './BadgeCodes';
+
+/** Real QR + barcode are built for the owner's badge first, by his order. */
+const REAL_CODES_SERIAL = 'SSS-000-001';
 
 /**
  * Printable digital ID card. Matches the approved Agent 000 design language:
@@ -56,16 +60,23 @@ export default function BadgeCard({ badge }: { badge: Badge }) {
       <div className="badge-role">{badge.role}</div>
       <div className="badge-serial">Serial {badge.serial}</div>
 
-      <div className="badge-qr">
-        <div className="badge-qr-box" style={{ borderColor: scheme.accent }}>
-          QR
+      {badge.serial === REAL_CODES_SERIAL ? (
+        <div className="badge-qr">
+          <BadgeCodes serial={badge.serial} verifyUrl={verifyUrl} />
+          <div className="badge-qr-caption">{verifyUrl}</div>
         </div>
-        <div className="badge-qr-caption">
-          Scan to verify
-          <br />
-          {verifyUrl}
+      ) : (
+        <div className="badge-qr">
+          <div className="badge-qr-box" style={{ borderColor: scheme.accent }}>
+            QR
+          </div>
+          <div className="badge-qr-caption">
+            Scan to verify
+            <br />
+            {verifyUrl}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="badge-found-line">
         If found, please call {VERIFY_PHONE} · Issued {badge.issuedAt}

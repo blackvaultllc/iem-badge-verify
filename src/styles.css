@@ -373,6 +373,38 @@ button:hover {
   opacity: 0.85;
 }
 
+/* ---------- real scannable codes (owner's badge first) ---------- */
+
+.badge-codes {
+  margin: 10px auto 2px;
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 8px;
+  max-width: 240px;
+  text-align: center;
+}
+
+.badge-codes-qr {
+  width: 148px;
+  height: 148px;
+  display: block;
+  margin: 0 auto;
+}
+
+.badge-codes-barcode {
+  max-width: 100%;
+  height: 52px;
+  display: block;
+  margin: 6px auto 0;
+}
+
+.badge-codes-caption {
+  color: #111;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
 .badge-found-line {
   margin-top: 10px;
   font-size: 10px;

@@ -15,7 +15,6 @@ export const COMPANY_SERIALS: ReadonlySet<string> = new Set([
   'SSS-001-001',
   'SSS-007-001',
   'SSS-011-001',
-  'SSS-015-001',
   'SSS-CON-001',
 ]);
 

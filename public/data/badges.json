@@ -308,28 +308,6 @@
     "affiliation": {
       "type": "iem"
     },
-    "badgeImage": "/badges/sss-015-001-front.webp",
-    "agentNumber": "015",
-    "company": "I-E-M",
-    "issuedAt": "2026-11-26",
-    "name": "DeJuan Timmes Sr.",
-    "phone": "",
-    "photoUrl": null,
-    "projects": [],
-    "role": "Engineer Project Manager",
-    "scheme": {
-      "accent": "#d4af37",
-      "background": "#0b0b0d",
-      "name": "I-E-M Gold/Black",
-      "text": "#f5efdd"
-    },
-    "serial": "SSS-015-001",
-    "status": "active"
-  },
-  {
-    "affiliation": {
-      "type": "iem"
-    },
     "badgeImage": "/badges/sss-con-001-front.webp",
     "agentNumber": "CON",
     "company": "I-E-M",

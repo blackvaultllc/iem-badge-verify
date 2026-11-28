@@ -83,9 +83,9 @@
         "role": "Graduate"
       },
       {
-        "note": "Graduated 2015.",
+        "note": "Linux Advanced Networks — attended; the advanced program was not finished (the final test was not taken). On record as attended.",
         "organization": "Los Angeles Harbor College",
-        "role": "Graduate"
+        "role": "Attended"
       },
       {
         "note": "Graduated 2008 and 2010; PCC campus 2009.",
@@ -95,6 +95,41 @@
       {
         "organization": "Long Beach Polytechnic High School",
         "role": "Graduate"
+      },
+      {
+        "organization": "Sovereign Advanced Psychology",
+        "role": "Studies",
+        "note": "Independent study."
+      },
+      {
+        "organization": "Sovereign Advanced Neurology",
+        "role": "Studies",
+        "note": "Independent study."
+      },
+      {
+        "organization": "Chemistry",
+        "role": "Studies",
+        "note": "Independent study."
+      },
+      {
+        "organization": "Biology",
+        "role": "Studies",
+        "note": "Independent study."
+      },
+      {
+        "organization": "Physics",
+        "role": "Studies",
+        "note": "Independent study."
+      },
+      {
+        "organization": "Metaphysics",
+        "role": "Studies",
+        "note": "Independent study."
+      },
+      {
+        "organization": "Dark Science",
+        "role": "Studies",
+        "note": "Independent study."
       }
     ],
     "issuedAt": "2026-11-26",

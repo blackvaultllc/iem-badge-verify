@@ -42,6 +42,9 @@ export interface ProfileDocument {
   label: string;
   /** Path to the cropped document image. */
   image: string;
+  /** Optional path to the full original file (e.g. the signed PDF);
+   * when present, the image links to it. */
+  file?: string;
   /** Plain note under the document, when one is recorded. */
   note?: string;
 }

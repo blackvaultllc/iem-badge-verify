@@ -181,11 +181,21 @@ export default function Verify({ serial }: { serial: string }) {
               <h2>Documents on file</h2>
               {state.badge.documents.map((d) => (
                 <div className="verify-badge-card" key={d.image}>
-                  <img
-                    className="verify-badge-image verify-document-image"
-                    src={d.image}
-                    alt={d.label}
-                  />
+                  {d.file ? (
+                    <a href={d.file} target="_blank" rel="noreferrer">
+                      <img
+                        className="verify-badge-image verify-document-image"
+                        src={d.image}
+                        alt={d.label}
+                      />
+                    </a>
+                  ) : (
+                    <img
+                      className="verify-badge-image verify-document-image"
+                      src={d.image}
+                      alt={d.label}
+                    />
+                  )}
                   <p className="verify-badge-caption">{d.label}</p>
                   {d.note && <p className="verify-note">{d.note}</p>}
                 </div>

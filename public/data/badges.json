@@ -5,6 +5,19 @@
       "type": "contract"
     },
     "agentNumber": "000",
+    "assignments": [
+      {
+        "organization": "I-E-M — main company",
+        "role": "CEO / Owner",
+        "status": "ACTIVE"
+      },
+      {
+        "note": "Security active. Authorized on company properties and on client properties under contract (see Contract authorization).",
+        "organization": "Silent Security Store / Serpent Intelligence Systems",
+        "role": "Security — signed on",
+        "status": "ACTIVE"
+      }
+    ],
     "badgeImage": "/badges/sss-000-001-front.webp",
     "company": "Silent Security Store / I-E-M",
     "contacts": [

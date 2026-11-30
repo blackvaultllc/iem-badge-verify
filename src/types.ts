@@ -22,6 +22,19 @@ export interface ProfileExperience {
   note?: string;
 }
 
+/** A duty the holder is currently signed on for with the company —
+ * shown on the scan profile as what the agent is ACTIVE on (security,
+ * a property, a company role), i.e. what the badge authorizes. */
+export interface ProfileAssignment {
+  /** The duty or role, e.g. "Security — signed on", "CEO / Owner". */
+  role: string;
+  /** Company, property or client the duty is under. */
+  organization?: string;
+  /** Plain status as recorded, e.g. "ACTIVE". */
+  status: string;
+  note?: string;
+}
+
 /** A document image filed in a holder's portfolio, shown on the scan
  * profile (owner's ID, vehicle title, insurance card, contact cards). */
 export interface ProfileDocument {
@@ -77,6 +90,9 @@ export interface Badge {
   /** Documents filed in the holder's portfolio, shown on the scan profile
    * under "Documents on file". Absent when none are on file. */
   documents?: ProfileDocument[];
+  /** What the holder is currently ACTIVE on for the company, shown on
+   * the scan profile under "Active duty & assignments". */
+  assignments?: ProfileAssignment[];
   issuedAt: string;
   /** Phone number tied to the badge for the misplaced-badge flow. May be ''. */
   phone?: string;

@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { DISCLAIMER, LEGAL_NOTICE, VERIFY_PHONE, isCompanySerial } from '../config';
-import { loadBadges } from '../data';
-import type { Badge } from '../types';
+import { loadBadges, loadContracts } from '../data';
+import type { Badge, Contract } from '../types';
 import BadgeCodes from '../components/BadgeCodes';
 
 type State =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
-  | { kind: 'found'; badge: Badge }
+  | { kind: 'found'; badge: Badge; contract: Contract | null }
   | { kind: 'missing' };
 
 export default function Verify({ serial }: { serial: string }) {
@@ -16,11 +16,23 @@ export default function Verify({ serial }: { serial: string }) {
 
   useEffect(() => {
     let cancelled = false;
-    loadBadges()
-      .then((badges) => {
+    Promise.all([
+      loadBadges(),
+      loadContracts().catch(() => [] as Contract[]),
+    ])
+      .then(([badges, contracts]) => {
         if (cancelled) return;
         const badge = badges.find((b) => b.serial.toUpperCase() === wanted);
-        setState(badge ? { kind: 'found', badge } : { kind: 'missing' });
+        if (!badge) {
+          setState({ kind: 'missing' });
+          return;
+        }
+        const contract =
+          badge.affiliation.type === 'contract' && badge.affiliation.contractId
+            ? (contracts.find((c) => c.id === badge.affiliation.contractId) ??
+              null)
+            : null;
+        setState({ kind: 'found', badge, contract });
       })
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -130,6 +142,37 @@ export default function Verify({ serial }: { serial: string }) {
                 This agent's badge — compare it with the card in front of
                 you.
               </p>
+            </div>
+          )}
+
+          {state.badge.assignments && state.badge.assignments.length > 0 && (
+            <div className="verify-projects">
+              <h2>Active duty & assignments</h2>
+              <ul>
+                {state.badge.assignments.map((a) => (
+                  <li key={a.role + (a.organization ?? '')}>
+                    {a.role}
+                    {a.organization && <> — {a.organization}</>}{' '}
+                    — <span className="verify-site-status">{a.status}</span>
+                    {a.note && <div className="verify-note">{a.note}</div>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {state.contract && (
+            <div className="verify-projects">
+              <h2>Contract authorization</h2>
+              <ul>
+                <li>
+                  {state.contract.property} — {state.contract.client}{' '}
+                  — <span className="verify-site-status">{state.contract.status}</span>
+                  <div className="verify-note">
+                    {state.contract.services} · {state.contract.location}
+                  </div>
+                </li>
+              </ul>
             </div>
           )}
 

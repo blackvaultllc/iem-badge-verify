@@ -232,6 +232,10 @@ button:hover {
   border-radius: 8px;
 }
 
+.verify-document-image {
+  max-width: 560px;
+}
+
 .verify-badge-caption {
   margin-top: 8px;
   font-size: 14px;

@@ -132,6 +132,23 @@ export default function Verify({ serial }: { serial: string }) {
             </div>
           )}
 
+          {state.badge.documents && state.badge.documents.length > 0 && (
+            <div className="verify-projects">
+              <h2>Documents on file</h2>
+              {state.badge.documents.map((d) => (
+                <div className="verify-badge-card" key={d.image}>
+                  <img
+                    className="verify-badge-image verify-document-image"
+                    src={d.image}
+                    alt={d.label}
+                  />
+                  <p className="verify-badge-caption">{d.label}</p>
+                  {d.note && <p className="verify-note">{d.note}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+
           {isCompanySerial(state.badge.serial) && (
             <div className="verify-projects">
               <h2>Badge codes</h2>

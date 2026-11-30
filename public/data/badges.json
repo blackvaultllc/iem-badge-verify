@@ -4,8 +4,8 @@
       "contractId": "bellwood-haven",
       "type": "contract"
     },
-    "badgeImage": "/badges/sss-000-001-front.webp",
     "agentNumber": "000",
+    "badgeImage": "/badges/sss-000-001-front.webp",
     "company": "Silent Security Store / I-E-M",
     "contacts": [
       {
@@ -18,6 +18,12 @@
         "note": "Name to be added by the owner.",
         "organization": "Mobile Fire-Rescue — Mobile, Alabama",
         "role": "Assistant Fire Chief"
+      },
+      {
+        "name": "Officer Justin Conner",
+        "note": "Business card on file — see Documents on file.",
+        "organization": "Mobile Police Department — Mobile, Alabama",
+        "role": "Officer"
       }
     ],
     "contactsNote": "Phone numbers for this network: to be added by the owner.",
@@ -28,15 +34,41 @@
       "Scratch code",
       "Sand code"
     ],
+    "documents": [
+      {
+        "image": "/documents/sss-000-001/alabama-id-front.jpg",
+        "label": "Alabama ID — front",
+        "note": "State of Alabama nondriver identification."
+      },
+      {
+        "image": "/documents/sss-000-001/alabama-id-back.jpg",
+        "label": "Alabama ID — back"
+      },
+      {
+        "image": "/documents/sss-000-001/vehicle-title.jpg",
+        "label": "Vehicle title (pink slip)",
+        "note": "State of Alabama Certificate of Title — 2005 Chevrolet Silverado 1500."
+      },
+      {
+        "image": "/documents/sss-000-001/insurance-card.jpg",
+        "label": "Insurance — Red Road Insurance fleet card",
+        "note": "Internal fleet record for the Silverado, sponsored by IEM Corporation."
+      },
+      {
+        "image": "/documents/sss-000-001/mpd-contact-card.jpg",
+        "label": "MPD contact card",
+        "note": "Officer Justin Conner, Mobile Police Department."
+      }
+    ],
     "experience": [
       {
         "organization": "I-E-M (IEM Technology / Serpent Intelligence Systems)",
         "role": "Owner"
       },
       {
+        "note": "Subcompany of I-E-M, controlled by the owner. Hub business for the main business — protects all data and the ideas of all employees and anyone contracted by the company.",
         "organization": "Serpent Intelligence Systems (SIS)",
-        "role": "Owner",
-        "note": "Subcompany of I-E-M, controlled by the owner. Hub business for the main business — protects all data and the ideas of all employees and anyone contracted by the company."
+        "role": "Owner"
       },
       {
         "organization": "Silent Security Store",
@@ -98,39 +130,39 @@
         "role": "Graduate"
       },
       {
+        "note": "Independent study.",
         "organization": "Sovereign Advanced Psychology",
-        "role": "Studies",
-        "note": "Independent study."
+        "role": "Studies"
       },
       {
+        "note": "Independent study.",
         "organization": "Sovereign Advanced Neurology",
-        "role": "Studies",
-        "note": "Independent study."
+        "role": "Studies"
       },
       {
+        "note": "Independent study.",
         "organization": "Chemistry",
-        "role": "Studies",
-        "note": "Independent study."
+        "role": "Studies"
       },
       {
+        "note": "Independent study.",
         "organization": "Biology",
-        "role": "Studies",
-        "note": "Independent study."
+        "role": "Studies"
       },
       {
+        "note": "Independent study.",
         "organization": "Physics",
-        "role": "Studies",
-        "note": "Independent study."
+        "role": "Studies"
       },
       {
+        "note": "Independent study.",
         "organization": "Metaphysics",
-        "role": "Studies",
-        "note": "Independent study."
+        "role": "Studies"
       },
       {
+        "note": "Independent study.",
         "organization": "Dark Science",
-        "role": "Studies",
-        "note": "Independent study."
+        "role": "Studies"
       }
     ],
     "issuedAt": "2026-11-26",
@@ -222,8 +254,8 @@
     "affiliation": {
       "type": "iem"
     },
-    "badgeImage": "/badges/sss-001-001-front.webp",
     "agentNumber": "001",
+    "badgeImage": "/badges/sss-001-001-front.webp",
     "company": "DIJA'S Academy",
     "issuedAt": "2026-11-26",
     "name": "Khadija Leila Hall",
@@ -244,8 +276,8 @@
     "affiliation": {
       "type": "iem"
     },
-    "badgeImage": "/badges/sss-011-001-front.webp",
     "agentNumber": "011",
+    "badgeImage": "/badges/sss-011-001-front.webp",
     "company": "I-E-M",
     "issuedAt": "2026-11-26",
     "name": "Violet Hernandez",
@@ -266,8 +298,8 @@
     "affiliation": {
       "type": "iem"
     },
-    "badgeImage": "/badges/sss-007-001-front.webp",
     "agentNumber": "007",
+    "badgeImage": "/badges/sss-007-001-front.webp",
     "company": "I-E-M",
     "experience": [
       {
@@ -308,8 +340,8 @@
     "affiliation": {
       "type": "iem"
     },
-    "badgeImage": "/badges/sss-con-001-front.webp",
     "agentNumber": "CON",
+    "badgeImage": "/badges/sss-con-001-front.webp",
     "company": "I-E-M",
     "issuedAt": "2026-11-26",
     "name": "Authorized Contractor",
@@ -331,8 +363,8 @@
       "contractId": "bellwood-haven",
       "type": "contract"
     },
-    "badgeImage": "/badges/maddox-001-front.webp",
     "agentNumber": "001",
+    "badgeImage": "/badges/maddox-001-front.webp",
     "company": "Maddox Management",
     "issuedAt": "2026-11-27",
     "name": "Chris Maddox",
@@ -354,8 +386,8 @@
       "contractId": "bellwood-haven",
       "type": "contract"
     },
-    "badgeImage": "/badges/maddox-002-front.webp",
     "agentNumber": "002",
+    "badgeImage": "/badges/maddox-002-front.webp",
     "company": "Maddox Management",
     "issuedAt": "2026-11-27",
     "name": "Anya Maddox",
@@ -377,8 +409,8 @@
       "contractId": "bellwood-haven",
       "type": "contract"
     },
-    "badgeImage": "/badges/bh-con-001-front.webp",
     "agentNumber": "CON",
+    "badgeImage": "/badges/bh-con-001-front.webp",
     "company": "Bellwood Haven",
     "issuedAt": "2026-11-27",
     "name": "Authorized Contractor",

@@ -22,6 +22,17 @@ export interface ProfileExperience {
   note?: string;
 }
 
+/** A document image filed in a holder's portfolio, shown on the scan
+ * profile (owner's ID, vehicle title, insurance card, contact cards). */
+export interface ProfileDocument {
+  /** Short label shown over the document, e.g. "Alabama ID — front". */
+  label: string;
+  /** Path to the cropped document image. */
+  image: string;
+  /** Plain note under the document, when one is recorded. */
+  note?: string;
+}
+
 /** A professional-network contact shown on a holder's public scan profile. */
 export interface ProfileContact {
   /** The contact's name, when the owner has supplied it. */
@@ -63,6 +74,9 @@ export interface Badge {
    * scan profile so a scanner can compare it with the card in front of
    * them. Absent when no card image is on file for the badge. */
   badgeImage?: string;
+  /** Documents filed in the holder's portfolio, shown on the scan profile
+   * under "Documents on file". Absent when none are on file. */
+  documents?: ProfileDocument[];
   issuedAt: string;
   /** Phone number tied to the badge for the misplaced-badge flow. May be ''. */
   phone?: string;

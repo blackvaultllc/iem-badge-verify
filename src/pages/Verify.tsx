@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DISCLAIMER, VERIFY_PHONE, isCompanySerial } from '../config';
+import { DISCLAIMER, LEGAL_NOTICE, VERIFY_PHONE, isCompanySerial } from '../config';
 import { loadBadges } from '../data';
 import type { Badge } from '../types';
 import BadgeCodes from '../components/BadgeCodes';
@@ -96,6 +96,7 @@ export default function Verify({ serial }: { serial: string }) {
 
       {state.kind === 'found' && state.badge.status === 'active' && (
         <div className="verify-result verify-valid">
+          <p className="verify-legal-notice">{LEGAL_NOTICE}</p>
           <div className="verify-badge-head">
             <div className="verify-photo">
               {state.badge.photoUrl ? (

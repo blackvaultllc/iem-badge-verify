@@ -23,12 +23,16 @@ export const isCompanySerial = (serial: string): boolean =>
 
 /**
  * Legal notice shown at the TOP of every active scan profile, in large
- * red letters (owner's order, 2026-11-30): anyone who scans an agent's
- * code is on notice that the scanning device and the interaction are
- * recorded and submitted to the corporation's attorneys.
+ * red letters (owner's order, 2026-11-30). The premise, in the owner's
+ * words: the notice is legal protection for the business because a
+ * scan happens under the agent's protocol — the agent presents the
+ * code and knows when it should be scanned and when nobody should.
+ * Anyone who scans is on that notice: the scanning device and the
+ * interaction are recorded and submitted to the corporation's
+ * attorneys.
  */
 export const LEGAL_NOTICE =
-  'LEGAL NOTICE: You have scanned this QR code for an agent of this company. The device you used to scan will be recorded, and this conversation and interaction will be recorded and submitted to our attorneys at the corporation.';
+  'LEGAL NOTICE: This code is presented for scanning by the agent, under company protocol — the agent decides when it is to be scanned. By scanning this QR code for an agent of this company, you are on notice: the device you used to scan will be recorded, and this conversation and interaction will be recorded and submitted to our attorneys at the corporation.';
 
 export const DISCLAIMER =
   'This badge identifies the holder as acting within the named company, for the active projects listed on this page only. If the holder is not on a listed project, or this page does not show ACTIVE, do not rely on the badge — call the number above to verify.';

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "system": "agamos",
+  "poc": "proof-of-concept",
+  "owner": "blackvaultllc",
+  "watch": {
+    "status": "watched",
+    "department": "github-department",
+    "command": "sistimestamp.space — operator only, no public access",
+    "access": "read-only watch via GitHub. No sign-in, no deploy, no keys."
+  },
+  "notes": "Owner email is the recorded master identity for this repo. No keys, secrets, passwords, tokens, or phone in this file. This file grants no sign-in, no deploy, and no public path into the deck/command. Added 2026-12-14 in the fleet access audit: this repo was created after the original 2026-11-07 access-file run and was missing the record.",
+  "owner_name": "Domenick Arlon Hall",
+  "owner_email": "Blackhatterxvi@gmail.com",
+  "owner_org": "blackvaultllc",
+  "copyright": "© 2026 Domenick Arlon Hall. All rights reserved. No part of this website or repository may be copied, solicited, duplicated, or reproduced electronically or otherwise without written permission from Domenick Arlon Hall.",
+  "main_company": "Serpent Intelligence Systems",
+  "other_llc": "Exodia Holdings LLC",
+  "security": "Agamoss",
+  "core": "AUGI",
+  "data_flow": "All page information flows back to the office (Domenick + Agamoss). One open safety port: data out only, page cannot come in. Agamoss patrols/probes go out to check, fix, repair, deal with customers, and crash reports come back for immediate fix.",
+  "repo": "iem-badge-verify",
+  "visibility": "public",
+  "purpose": "I-E-M Badge Verification Service — public badge serial verification site"
+}
